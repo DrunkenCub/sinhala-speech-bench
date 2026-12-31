@@ -42,14 +42,20 @@ Or start the `bench` workflow on GitHub.
 
 To score another engine, write one line per clip as `{"id": "...", "hyp": "..."}` and use the `score` command.
 
-## Next: a faster Sinhala model
+## Next: the most accurate tiny Sinhala model
 
-Not built yet. It passes only if, on the same machine and clips, it is:
+Not trained yet. The plan is to fine-tune the published float32 checkpoint of TinyASR on more Sinhala, then shrink it back to INT4. The targets were set before training. On the same clips and the same machine, the new model must:
 
-- at least 2 times as fast as TinyASR beam 1 on one thread, and
-- no worse than 23.4% word errors on read speech and 29.9% on the YouTube set.
+- get no more than 17.7% word errors on read speech, the score of the much larger Whisper small fine-tune,
+- get fewer than 29.9% word errors on the YouTube set,
+- stay at or under 40 MB to download, and
+- be no slower than TinyASR.
 
-No clip or speaker from the test sets may be used for training.
+A first trial goes ahead to full training only if it gets read-speech word errors down to 21% or less without getting worse on the YouTube set.
+
+`scripts/make_split.py` picks the training clips from OpenSLR 52. It holds out every clip, speaker and sentence of the full 9,292-clip read-speech test set, which leaves 164,319 clips from 456 speakers. The test set has 22 speakers. Mixed Sinhala data sets that include OpenSLR 52 without clip ids are not used, because test clips could hide in them.
+
+The result will be a fine-tuned TinyASR model and will be credited as one.
 
 ## Credits and licences
 
