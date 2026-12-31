@@ -1,0 +1,35 @@
+name: bench
+on:
+  workflow_dispatch:
+    inputs:
+      read_clips:
+        description: Read-speech clips to use (9292 is all)
+        default: "2000"
+permissions:
+  contents: read
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyarrow soundfile numpy huggingface_hub
+      - run: scripts/get_tinyasr.sh
+      - run: cargo build --release
+      - run: python scripts/fetch_data.py --read "$READ_CLIPS"
+        env:
+          READ_CLIPS: ${{ inputs.read_clips }}
+      - run: lscpu
+      - run: scripts/bench.sh
+      - run: cat out/table.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.os }}
+          path: out/
