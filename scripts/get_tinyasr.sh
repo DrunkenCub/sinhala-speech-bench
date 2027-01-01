@@ -7,6 +7,7 @@ if [ ! -d vendor/tinyasr ]; then
   mkdir -p vendor
   git init -q vendor/tinyasr
   git -C vendor/tinyasr remote add origin https://github.com/dkaraush/tinyasr
+  git -C vendor/tinyasr sparse-checkout init --cone # separate step: older git has no set --cone
   git -C vendor/tinyasr sparse-checkout set src include
   git -C vendor/tinyasr fetch -q --depth 1 --filter=blob:none origin "$REV"
   git -C vendor/tinyasr checkout -q FETCH_HEAD
