@@ -4,10 +4,11 @@ set -euxo pipefail
 W=${W:-/workspace}
 cd "$W"
 export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq && apt-get install -y -qq git curl unzip libsndfile1 build-essential >/dev/null
+apt-get update -qq && apt-get install -y -qq git curl unzip libsndfile1 ffmpeg build-essential >/dev/null
 pip install -q "k2==1.24.4.dev20261124+cuda12.4.torch2.6.0" -f https://k2-fsa.github.io/k2/cuda.html
 pip install -q torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 pip install -q safetensors sentencepiece soundfile "lhotse<2" tensorboard numba kaldialign pypinyin dill num2words pyarrow huggingface_hub
+pip install -q -U brotli # the copy in the image is too old for the downloader
 [ -d icefall ] || git clone -q --depth 1 https://github.com/k2-fsa/icefall.git
 python - <<'E'
 from huggingface_hub import snapshot_download
