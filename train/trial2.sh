@@ -14,7 +14,7 @@ data)
   python train/prepare.py "$HF"
   python scripts/make_split.py
   python train/data_slr52.py &
-  [ -x $B ] || { scripts/get_tinyasr.sh; cargo build --release; }
+  [ -x $B ] || { scripts/get_engine.sh; cargo build --release; }
   python train/data_talk.py cut
   wait %1
   rm -rf $T/shards $T/labels; mkdir -p $T/shards $T/labels

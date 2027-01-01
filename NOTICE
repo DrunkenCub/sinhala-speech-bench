@@ -1,0 +1,19 @@
+Sinhala Tiny
+Code and model: Apache License 2.0 (see LICENSE).
+
+The model in model/ is a modified version of another model. It was fine-tuned on Sinhala speech,
+quantized to INT4 and averaged with the original weights (75% new, 25% original).
+  Original model and speech engine: TinyASR, https://github.com/dkaraush/tinyasr
+  and https://huggingface.co/TelegramMessenger/TinyASR, Apache License 2.0.
+The engine is downloaded at build time and is not changed.
+
+Training audio
+  OpenSLR 52, Large Sinhala ASR training data set, https://www.openslr.org/52/, CC BY-SA 4.0.
+  YODAS v3.1 (ESPnet), Sinhala part, https://huggingface.co/datasets/espnet/yodas3.1, CC BY.
+  Clips were cut, filtered and partly relabelled. No audio is included here.
+
+Test audio (downloaded by the scripts, not included)
+  SinhalaASR-Bench, https://huggingface.co/datasets/heymeowcat/SinhalaASR-Bench, from OpenSLR 52, CC BY-SA 4.0.
+  SiWild, https://huggingface.co/datasets/shanaka95/SiWild, CC BY 4.0.
+
+Voice activity detection: Silero VAD, https://github.com/snakers4/silero-vad, MIT.

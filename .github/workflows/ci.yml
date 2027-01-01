@@ -11,6 +11,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: scripts/get_tinyasr.sh
+      - run: scripts/get_engine.sh
       - run: cargo test --release
       - run: cargo clippy --release --all-targets -- -D warnings

@@ -6,13 +6,14 @@ B=target/release/sinhala-speech-bench
 mkdir -p out
 $B check --manifest data/read.jsonl
 for set in read wild; do
-  for cfg in "1 1" "4 1" "1 4"; do
-    read -r beam threads <<< "$cfg"
-    k="$set-tinyasr-b$beam-t$threads"
-    $B run --manifest "data/$set.jsonl" --model models/gu-bn-pa-si-or-as.tzf --vad models/silero_vad.onnx \
-      --beam "$beam" --threads "$threads" --out "out/$k.jsonl" --speed "out/$k.speed"
-    $B score --manifest "data/$set.jsonl" --answers "out/$k.jsonl" --speed "out/$k.speed" \
-      --name "TinyASR, beam $beam, $threads thread(s)" --set "$set" --out "out/$k.json"
+  for beam in 1 4; do
+    for m in "sinhala-tiny:Sinhala Tiny" "gu-bn-pa-si-or-as:Starting model"; do
+      k="$set-${m%%:*}-b$beam"
+      $B run --manifest "data/$set.jsonl" --model "models/${m%%:*}.tzf" --vad models/silero_vad.onnx \
+        --beam "$beam" --threads 1 --out "out/$k.jsonl" --speed "out/$k.speed"
+      $B score --manifest "data/$set.jsonl" --answers "out/$k.jsonl" --speed "out/$k.speed" \
+        --name "${m#*:}, beam $beam" --set "$set" --out "out/$k.json"
+    done
   done
 done
 $B score --manifest data/read.jsonl --answers data/whisper-small-sinhala.jsonl \

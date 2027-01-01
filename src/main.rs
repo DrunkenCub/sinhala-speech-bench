@@ -9,7 +9,7 @@ type Res<T> = Result<T, String>;
 const HELP: &str = "sinhala-speech-bench <command> [--option value]...
 
   run    --manifest F --model F.tzf --vad F.onnx --beam N --threads N --out F.jsonl --speed F.json
-         transcribe every clip with tinyasr and time it
+         transcribe every clip and time it
   score  --manifest F --answers F.jsonl --name S --set S [--speed F.json] --out F.json
          compare answers ({\"id\", \"hyp\"} per line) with the references
   check  --manifest F

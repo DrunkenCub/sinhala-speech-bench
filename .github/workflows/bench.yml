@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyarrow soundfile numpy huggingface_hub
-      - run: scripts/get_tinyasr.sh
+      - run: scripts/get_engine.sh
       - run: cargo build --release
       - run: python scripts/fetch_data.py --read "$READ_CLIPS"
         env:

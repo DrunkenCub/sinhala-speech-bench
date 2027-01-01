@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch the tinyasr source and its Sinhala model at a fixed commit.
+# Fetch the speech engine and the starting model at a fixed commit, and unpack our model.
 set -euo pipefail
 REV=c2e03f26442ab2e4b9e14c3919a85eede2f86d84
 cd "$(dirname "$0")/.."
@@ -16,4 +16,5 @@ mkdir -p models
 for f in gu-bn-pa-si-or-as.tzf silero_vad.onnx; do
   [ -f "models/$f" ] || curl -fsSL --retry 3 "https://github.com/dkaraush/tinyasr/raw/$REV/models/$f.gz" | gunzip > "models/$f"
 done
+[ -f models/sinhala-tiny.tzf ] || gunzip -c model/sinhala-tiny.tzf.gz > models/sinhala-tiny.tzf
 ls -l models

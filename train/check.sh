@@ -15,7 +15,7 @@ data)
     python "$HF/train/prepare_cuts.py" --input data/slr52/$s.jsonl --lang si --out-cuts "$W/cuts/$s.jsonl.gz"
   done
   [ -f target/release/sinhala-speech-bench ] && exit 0
-  scripts/get_tinyasr.sh
+  scripts/get_engine.sh
   cargo build --release
   python scripts/fetch_data.py --read 300 ;;
 stock)
